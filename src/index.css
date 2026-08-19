@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — Premium warm-ivory × near-black × champagne gold
+   ═══════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Core palette ── */
+  --color-bg:          #F4F1E8;   /* warm ivory */
+  --color-black:       #0A0A0B;   /* near black */
+  --color-dark:        #14141A;   /* dark charcoal */
+  --color-white:       #FBFAF6;   /* off-white */
+  --color-gold:        #C9A961;   /* champagne gold */
+  --color-gold-light:  #E7DFC9;   /* light gold */
+  --color-gold-dark:   #9F7E32;   /* dark gold */
+  --color-text:        #0A0A0B;   /* primary text */
+  --color-muted:       #53606A;   /* muted slate */
+  --color-border:      #D8D5CC;   /* subtle border */
+  --color-surface:     #EAE5D6;   /* secondary surface */
+  --color-red:         #A7473D;   /* limited red */
+
+  /* ── Legacy aliases ── */
+  --forest:            #0A0A0B;
+  --forest-deep:       #0A0A0B;
+  --forest-mid:        #14141A;
+  --emerald:           #C9A961;
+  --emerald-light:     #C9A961;
+  --sage:              #E7DFC9;
+  --sage-light:        #EAE5D6;
+  --gold:              #C9A961;
+  --gold-light:        #E7DFC9;
+  --off-white:         #F4F1E8;
+  --white:             #FBFAF6;
+  --charcoal:          #0A0A0B;
+  --charcoal-mid:      #14141A;
+  --gray-dark:         #53606A;
+  --gray-mid:          #7A8A94;
+  --gray-light:        #D8D5CC;
+  --gray-faint:        #EAE5D6;
+
+  /* ── Typography ── */
+  --font-sans:   'Manrope', 'Inter', system-ui, sans-serif;
+  --font-mono:   'IBM Plex Mono', 'Fira Code', monospace;
+
+  /* ── Shadows ── */
+  --shadow-sm:   0 1px 3px rgba(10,10,11,.05), 0 1px 2px rgba(10,10,11,.03);
+  --shadow-md:   0 4px 16px rgba(10,10,11,.07), 0 2px 6px rgba(10,10,11,.04);
+  --shadow-lg:   0 12px 40px rgba(10,10,11,.09), 0 4px 12px rgba(10,10,11,.05);
+  --shadow-xl:   0 24px 64px rgba(10,10,11,.11), 0 8px 24px rgba(10,10,11,.06);
+  --shadow-gold: 0 4px 20px rgba(201,169,97,.18);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESET / BASE
+   ═══════════════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* Prevent layout-shift jank when dynamic content (chat messages) appears */
+  overflow-anchor: none;
+}
+
+/* Prevent any section from causing horizontal overflow that breaks vertical scroll */
+section { overflow-x: hidden; }
+
+::selection { background: var(--color-gold-light); color: var(--color-black); }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TYPOGRAPHY UTILITIES
+   ═══════════════════════════════════════════════════════════════════════ */
+.display-xl {
+  font-family: var(--font-sans);
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+.display-lg {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.display-md {
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+
+.text-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LAYOUT UTILITIES
+   ═══════════════════════════════════════════════════════════════════════ */
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 768px)  { .container { padding: 0 40px; } }
+@media (min-width: 1280px) { .container { padding: 0 48px; } }
+
+.section-pad { padding: 96px 0; }
+@media (max-width: 768px) { .section-pad { padding: 64px 0; } }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BUTTON SYSTEM
+   ═══════════════════════════════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(.4,0,.2,1);
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--color-gold-dark);
+  outline-offset: 3px;
+}
+
+.btn svg {
+  transition: transform 0.22s cubic-bezier(.4,0,.2,1);
+  flex-shrink: 0;
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Primary — gold background */
+.btn-primary {
+  background: var(--color-gold);
+  color: var(--color-black);
+  padding: 13px 26px;
+  box-shadow: var(--shadow-gold);
+}
+.btn-primary:hover {
+  background: #D6BA78;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(201,169,97,.28);
+}
+.btn-primary:active { transform: translateY(0); }
+
+/* Ghost — transparent, border */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text);
+  padding: 12px 24px;
+  border: 1.5px solid var(--color-border);
+}
+.btn-ghost:hover {
+  border-color: var(--color-gold);
+  color: var(--color-black);
+  background: var(--color-gold-light);
+}
+
+/* White — for dark sections */
+.btn-white {
+  background: var(--color-white);
+  color: var(--color-black);
+  padding: 13px 26px;
+  box-shadow: var(--shadow-sm);
+}
+.btn-white:hover {
+  background: var(--color-bg);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-lg {
+  font-size: 1rem;
+  padding: 15px 32px;
+  border-radius: 12px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CARD SYSTEM
+   ═══════════════════════════════════════════════════════════════════════ */
+.card {
+  background: var(--color-white);
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: rgba(201,169,97,0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SCROLL-REVEAL ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s cubic-bezier(.4,0,.2,1) both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+.delay-6 { animation-delay: 0.6s; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   GLOBAL KEYFRAMES
+   ═══════════════════════════════════════════════════════════════════════ */
+@keyframes fdFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Inline component layouts still need explicit narrow-screen constraints. */
+@media (max-width: 1024px) {
+  .pricing-main, .branch-grid, .handoff-main, .demo-grid, .problem-grid,
+  .cs-main-grid, .faq-grid, .trust-principles, .workflow-main {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .pricing-main > *, .branch-grid > *, .handoff-main > *, .demo-grid > *,
+  .problem-grid > *, .cs-main-grid > *, .faq-grid > *, .trust-principles > * {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .trust-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .container { padding-left: 20px; padding-right: 20px; }
+}
+
+@keyframes rs-glow {
+  0%,100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+@keyframes rs-drift {
+  0%,100% { transform: translate(0,0) translateX(-50%); }
+  50%      { transform: translate(8px,-12px) translateX(-50%); }
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%           { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+@keyframes gridSlowDrift {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(52px, 52px); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DIVIDER
+   ═══════════════════════════════════════════════════════════════════════ */
+.divider {
+  width: 40px;
+  height: 2px;
+  background: var(--color-gold);
+  border-radius: 2px;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SELECTION
+   ═══════════════════════════════════════════════════════════════════════ */
+::selection { background: rgba(201,169,97,.18); color: var(--color-black); }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RANGE INPUT RESET (shared by ROI visual)
+   ═══════════════════════════════════════════════════════════════════════ */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+}
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width:0; height:0; }
+input[type=range]::-moz-range-thumb     { width:0; height:0; border:none; background:transparent; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
