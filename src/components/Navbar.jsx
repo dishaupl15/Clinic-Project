@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function Navbar() {
-  const [scrolled, setScrolled]     = useState(false)
+  const [scrolled, setScrolled]   = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
@@ -29,7 +29,6 @@ export default function Navbar() {
         position: 'fixed',
         top: 0, left: 0, right: 0,
         zIndex: 100,
-        /* Always dark — no transparency flip */
         background: 'var(--color-black)',
         borderBottom: '1px solid rgba(255,255,255,0.07)',
         boxShadow: scrolled ? '0 2px 24px rgba(0,0,0,0.28)' : '0 1px 8px rgba(0,0,0,0.18)',
@@ -85,22 +84,6 @@ export default function Navbar() {
 
             {/* ── Desktop CTAs ── */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }} className="desktop-nav">
-              <a href="#trial" style={{
-                fontFamily: 'var(--font-sans)',
-                fontWeight: 500,
-                fontSize: '0.875rem',
-                color: 'rgba(251,250,246,0.55)',
-                textDecoration: 'none',
-                padding: '8px 18px',
-                borderRadius: '8px',
-                border: '1px solid rgba(255,255,255,0.1)',
-                transition: 'all 0.2s',
-              }}
-                onMouseEnter={e => { e.currentTarget.style.color = 'var(--color-white)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)'; e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
-                onMouseLeave={e => { e.currentTarget.style.color = 'rgba(251,250,246,0.55)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.background = 'transparent'; }}
-              >
-                Sign in
-              </a>
               <a href="#trial" className="btn btn-primary" style={{ fontSize: '0.875rem', padding: '9px 22px', borderRadius: '9px' }}>
                 Start free trial
               </a>
@@ -160,9 +143,6 @@ export default function Navbar() {
                 </a>
               ))}
               <div style={{ marginTop: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <a href="#trial" className="btn btn-ghost btn-lg" style={{ width: '100%', color: 'var(--color-white)', borderColor: 'rgba(255,255,255,0.15)' }} onClick={() => setMobileOpen(false)}>
-                  Sign in
-                </a>
                 <a href="#trial" className="btn btn-primary btn-lg" style={{ width: '100%' }} onClick={() => setMobileOpen(false)}>
                   Start free trial
                 </a>

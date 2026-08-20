@@ -10,6 +10,7 @@ import WorkflowSection from './components/WorkflowSection'
 import BranchManagement from './components/BranchManagement'
 import HumanHandoff from './components/HumanHandoff'
 import TrustSection from './components/TrustSection'
+import AcquisitionSection from './components/AcquisitionSection'
 import PricingSection from './components/PricingSection'
 import FAQ from './components/FAQ'
 import FinalCTA from './components/FinalCTA'
@@ -30,6 +31,7 @@ export default function App() {
         <BranchManagement />
         <HumanHandoff />
         <TrustSection />
+        <AcquisitionSection />
         <PricingSection />
         <FAQ />
         <FinalCTA />

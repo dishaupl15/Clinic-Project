@@ -505,12 +505,34 @@ export default function WorkflowSection() {
           gap: 16px;
           transition: opacity 0.4s ease;
         }
+        /* Cap-card hover */
+        .wf-cap-card {
+          padding: 14px 16px;
+          background: var(--color-white);
+          border: 1px solid var(--color-border);
+          border-radius: 10px;
+          transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+        }
+        .wf-cap-card:hover {
+          border-color: rgba(201,169,97,0.35);
+          box-shadow: 0 4px 14px rgba(10,10,11,0.07);
+          transform: translateY(-2px);
+        }
+        /* Responsive */
+        @media (max-width: 1100px) {
+          .wf-main-grid { grid-template-columns: 1fr 280px 1fr !important; gap: 32px !important; }
+        }
         @media (max-width: 1024px) {
           .wf-main-grid { grid-template-columns: 1fr !important; }
           .wf-diagram-col { display: none !important; }
+          .wf-left-zone { background: none !important; border-right: none !important; }
         }
         @media (max-width: 600px) {
-          .wf-convo-col { align-items: center !important; }
+          .wf-convo-col { align-items: stretch !important; }
+          .wf-convo-col > * { max-width: 100% !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .wf-tab, .wf-cap-card { transition: none !important; }
         }
       `}</style>
 
